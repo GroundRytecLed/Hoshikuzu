@@ -1,0 +1,32 @@
+{
+  "name": "hoshikuzu",
+  "version": "1.0.0",
+  "description": "Turn a portrait into a field of glowing particles — static, zero-dependency, no build.",
+  "license": "GPL-2.0-only",
+  "private": true,
+  "keywords": [
+    "canvas",
+    "particles",
+    "portrait",
+    "generative",
+    "static-site",
+    "zero-dependency"
+  ],
+  "homepage": "https://github.com/GroundRLed/hoshikuzu",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GroundRLed/hoshikuzu.git"
+  },
+  "files": [
+    "index.html",
+    "src",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "serve": "python -m http.server 8080"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

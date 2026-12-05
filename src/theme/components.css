@@ -1,0 +1,101 @@
+/*
+  Hoshikuzu / 星屑 · Particle Portrait Studio
+  Copyright (C) 2026 GroundRLed
+
+  This file is part of Hoshikuzu, licensed under the GNU General Public
+  License, version 2. See LICENSE at the repository root.
+  SPDX-License-Identifier: GPL-2.0-only
+*/
+
+  /* ---------- 自定义滑条：只有横向拖动才改值 ---------- */
+  .range{
+    position:relative;padding:6px 0 18px;
+    touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer;
+  }
+  .range input[type=range]{
+    position:absolute;left:0;top:4px;width:100%;height:24px;margin:0;
+    opacity:0;pointer-events:none;
+  }
+  .range__line{position:absolute;left:0;right:0;top:16px;height:1.4px;background:var(--line);pointer-events:none}
+  .range__fill{position:absolute;left:0;top:16px;height:1.4px;width:0;background:var(--accent);pointer-events:none}
+  .range__knob{
+    position:absolute;left:0;top:16px;width:12px;height:12px;margin:-6px 0 0 -6px;
+    background:var(--paper);border:1.4px solid var(--ink);pointer-events:none;
+  }
+  .range.is-off{opacity:.45}
+  .range.is-off .range__fill{background:var(--ink3)}
+  .range:focus-within{outline:1px dashed var(--accent);outline-offset:2px}
+  .range::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:6px;
+    background-image:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 11px);
+    opacity:.7;pointer-events:none;
+  }
+
+  /* ---------- 颜色 ---------- */
+  .color-pick{display:flex;align-items:center;gap:10px}
+  input[type=color]{
+    -webkit-appearance:none;appearance:none;width:46px;height:46px;padding:0;
+    border:1.4px solid var(--ink);background:transparent;cursor:pointer;flex:0 0 auto;
+  }
+  input[type=color]::-webkit-color-swatch-wrapper{padding:0;background:transparent}
+  input[type=color]::-webkit-color-swatch{border:0}
+  input[type=color]::-moz-color-swatch{border:0}
+  .color-rgb{display:flex;gap:6px;flex:1;min-width:0}
+  .color-rgb label{
+    display:flex;flex-direction:column;gap:4px;flex:1;min-width:0;
+    font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--ink3);
+  }
+  .color-rgb input{
+    width:100%;min-width:0;height:28px;padding:0 4px;
+    border:1.4px solid var(--line);background:transparent;color:var(--ink);
+    font-family:var(--mono);font-size:10.5px;font-variant-numeric:tabular-nums;
+  }
+  .color-rgb input:focus{outline:1px dashed var(--accent);outline-offset:1px;border-color:var(--ink)}
+  .swatches{display:flex;gap:7px;flex-wrap:wrap}
+  .swatch{width:24px;height:24px;padding:0;border:1.4px solid var(--line);cursor:pointer}
+  .swatch[aria-checked="true"]{border-color:var(--ink);outline:1px dashed var(--accent);outline-offset:2px}
+  .swatch--auto{
+    width:auto;min-width:52px;padding:0 8px;font-family:var(--mono);font-size:10px;letter-spacing:.04em;
+    color:var(--ink2);background:transparent;display:inline-flex;align-items:center;justify-content:center;
+  }
+  .swatch--auto[aria-checked="true"]{color:var(--ink)}
+  .swatch--none{
+    background-image:repeating-linear-gradient(45deg,var(--line) 0 1px,transparent 1px 6px);
+  }
+  /* ---------- 浮动小窗 ---------- */
+  .mini{
+    position:fixed;right:18px;bottom:18px;width:var(--mini-w);z-index:60;
+    display:none;background:var(--stage);color:var(--stage-ink);
+    border:1.4px solid var(--ink);
+    touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
+  }
+  .mini.is-on{display:block}
+  .mini.is-drag, .mini.is-drag *{cursor:grabbing}
+  .mini__bar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    min-height:26px;padding:0 9px;font-family:var(--mono);
+    font-size:8px;letter-spacing:.14em;text-transform:uppercase;
+    color:rgba(232,242,248,.5);border-bottom:1px solid rgba(232,242,248,.14);
+    cursor:move;touch-action:none;
+  }
+  .mini canvas{display:block;width:100%;height:var(--mini-h);object-fit:contain;background:inherit}
+  .mini[data-stage-tone="light"] .mini__bar{color:var(--ink3);border-color:var(--line)}
+  .mini[data-stage-tone="light"] .mini__hint{color:var(--ink3)}
+  .mini[data-stage-tone="light"] .mini__resize{
+    background:
+      linear-gradient(135deg,transparent 0 54%,var(--ink3) 54% 62%,transparent 62%),
+      linear-gradient(135deg,transparent 0 72%,var(--ink3) 72% 80%,transparent 80%);
+  }
+  .mini__hint{
+    padding:6px 9px;font-family:var(--mono);font-size:8px;letter-spacing:.12em;
+    color:rgba(232,242,248,.36);text-transform:uppercase;
+  }
+  .mini__resize{
+    position:absolute;right:0;bottom:0;width:18px;height:18px;
+    cursor:nwse-resize;touch-action:none;
+    background:
+      linear-gradient(135deg,transparent 0 54%,rgba(232,242,248,.45) 54% 62%,transparent 62%),
+      linear-gradient(135deg,transparent 0 72%,rgba(232,242,248,.45) 72% 80%,transparent 80%);
+  }
+  /* ---------- 拖拽分隔条 ---------- */
+  .split{display:none}

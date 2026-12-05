@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<!--
+  Hoshikuzu / 星屑 · Particle Portrait Studio
+  Copyright (C) 2026 GroundRLed
+
+  This program is free software; you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation; version 2 of the License.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License along
+  with this program; if not, see <https://www.gnu.org/licenses/>.
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoshikuzu / 星屑 · Particle Portrait Studio</title>
+<meta name="description" content="Turn a portrait photo into a field of glowing particles — single page, no build, no network.">
+<meta name="theme-color" content="#f5fafd">
+<script src="src/js/bootstrap.js"></script>
+<link rel="stylesheet" href="src/theme/tokens.css">
+<link rel="stylesheet" href="src/theme/layout.css">
+<link rel="stylesheet" href="src/theme/components.css">
+<link rel="stylesheet" href="src/theme/responsive.css">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAACIklEQVR4nOxWS0sbURSeMfMwk6FJbR6l0KYzaQkUC21tCi0WrPUBoojoD3DtD9CFG/GBioLoUkFBBDeuREXFx0q3iooSjREfUWNQg4+Jk8k4XhVEnMncGzG48VsMZ8453zncc859EFZXOpZMpGBJxkuC509AoLuSJOHieSCs+/2SFENkoSYoLiqsrqpkTAyQhXOhvql5cGgYhWhg0uwo0Rtqa0iKvP0Fwv/sf4HdXe/qKpSLQzcaTVETYyOvLZYH+uNwOCsnX5ZlfTq8yW63Wx0dACg/f3JB6Qk0WQ2KoqE+8BWs+XzRqKTWAyUwQenwBJFIpK29Q61vamkFJigdaYoWFpcODo9+/cwgyetBAmPa2T/Q29ONIQBHPK4dTv54b5vnOOxmo1FG1v7h48bS/NMkYC1p4HsWPrqvfOvk5VgsFNjS58J7gOO4yWx5EB1gf9NvttpTTaw+Hd6DV29sF2enUlRUm0RBKCiv8OQWOZxcwOeNSRrDBlmBgSBpIyOcnmha+a/fre/eG00s9+Ubl/5D00dvo3k8GaD6szOzGAIIQjtU3BJl/vndWF+X9TfTu7K8tb2j6XNyGDJbbakMu+Nbnpse1SxR3BWQFIUpiiLL10IcXAjn431dmC7ijilN0+BMBsLk1LQoithjgSf0LsLxFIfdFjwIKcolIgXpqLhDXk52WWkJQRjW/RuIlKRf+kkvUWIXDoi7HwwmRHl52UFxBQAA///mW2OLAAAABklEQVQDALn3sHWiOSQgAAAAAElFTkSuQmCC">
+</head>
+<body>
+
+<header class="masthead">
+  <h1>Hoshikuzu</h1>
+  <span class="masthead__jp">星屑</span>
+  <span class="masthead__en" data-i18n="ui.sub">Particle Portrait Studio</span>
+  <div class="masthead__ops">
+    <a class="masthead__back" id="backSite" href="../../../index.html" data-i18n="ui.back">← 返回站点</a>
+    <button class="op" id="themeBtn" type="button" data-i18n-aria="ui.theme">
+      <span class="op__dot" aria-hidden="true"></span><span id="themeLabel">昼间</span>
+    </button>
+    <button class="op" id="langBtn" type="button" data-i18n-aria="ui.lang">
+      <span id="langLabel">EN</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="preview" id="previewSection" aria-label="preview">
+    <div class="bar bar--top"><span><span data-i18n="preview.label">预览</span> / 01</span><span id="stageInfo">无图片</span></div>
+    <div class="preview__body" id="drop">
+      <div class="empty" id="empty">
+        <div class="empty__mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p data-i18n="preview.drop">拖入一张图</p>
+        <span data-i18n="preview.dropSub">或点击这里选择文件 · PNG / JPG / WebP</span>
+      </div>
+      <img id="refImg" alt="">
+      <canvas id="preview"></canvas>
+    </div>
+    <div class="bar bar--foot"><span data-i18n="preview.static">默认静止</span><span data-i18n="preview.disturb">悬停 / 触摸扰动</span></div>
+  </section>
+
+  <div class="split" id="split" role="separator" aria-orientation="vertical" data-i18n-aria="ui.rail"></div>
+
+  <section class="controls" id="controls">
+    <div class="controls__head">
+      <span><span data-i18n="params.label">参数</span> / 02</span>
+      <span id="controlInfo">等待图片</span>
+    </div>
+    <div class="controls__grid">
+      <section class="group">
+        <div class="group__head"><span data-i18n="grp.input">输入</span><span>01</span></div>
+        <div class="input-row">
+          <button class="btn btn--key" id="pick" type="button" data-i18n="btn.pick">选择图片</button>
+          <p class="hint" id="fileInfo" data-i18n="hint.file">PNG / JPG / WebP · 透明底优先；白底会自动去背。</p>
+        </div>
+        <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+        <label class="check"><input type="checkbox" id="refToggle"> <span data-i18n="check.ref">参考图 30%</span></label>
+      </section>
+
+      <section class="group">
+        <div class="group__head"><span data-i18n="grp.density">密度</span><output id="vDensity">6000</output></div>
+        <div class="range"><input type="range" id="density" min="200" max="9000" value="6000" disabled></div>
+        <p class="hint" data-i18n="hint.density">目标点数；实际数量会按轮廓占比略有浮动。</p>
+      </section>
+
+      <section class="group">
+        <div class="group__head"><span data-i18n="grp.edge">边缘</span><output id="vEdge">5</output></div>
+        <div class="range"><input type="range" id="edge" min="0" max="255" value="5" disabled></div>
+        <p class="hint" data-i18n="hint.edge">Sobel 边缘阈值；越小轮廓越多。</p>
+      </section>
+
+      <section class="group">
+        <div class="group__head"><span data-i18n="grp.contour">轮廓</span><output id="vContour">25%</output></div>
+        <div class="range"><input type="range" id="contour" min="0" max="100" value="25" disabled></div>
+        <p class="hint" data-i18n="hint.contour">轮廓点占比；其余为明暗层。</p>
+      </section>
+
+      <section class="group">
+        <div class="group__head"><span data-i18n="grp.glow">光斑</span><output id="vGlow">8</output></div>
+        <div class="range"><input type="range" id="glow" min="0" max="30" value="8" disabled></div>
+        <p class="hint" data-i18n="hint.glow">圆形光斑大小；越大越柔，也越容易糊。</p>
+      </section>
+
+      <section class="group">
+        <div class="group__head"><span data-i18n="grp.response">响应</span><output id="vResponse">55</output></div>
+        <div class="range"><input type="range" id="response" min="0" max="100" value="55" disabled></div>
+        <p class="hint" data-i18n="hint.response">推开的力度；按住时间越长，范围越大。</p>
+      </section>
+
+      <section class="group">
+        <div class="group__head"><span data-i18n="grp.color">颜色</span><span>07</span></div>
+        <div class="color-pick">
+          <input type="color" id="colorPick" value="#dcebf3" aria-label="Color">
+          <div class="color-rgb">
+            <label>R<input type="number" id="cR" min="0" max="255" step="1" value="220"></label>
+            <label>G<input type="number" id="cG" min="0" max="255" step="1" value="235"></label>
+            <label>B<input type="number" id="cB" min="0" max="255" step="1" value="243"></label>
+          </div>
+        </div>
+        <div class="swatches" id="swatches"></div>
+        <label class="check"><input type="checkbox" id="cycle"> <span data-i18n="color.cycle">循环变色</span></label>
+        <div class="range"><input type="range" id="hueSpeed" min="0" max="100" value="35"></div>
+        <p class="hint" data-i18n="hint.hue">循环速度：数值越大，换色越快。</p>
+      </section>
+
+      <section class="group">
+        <div class="group__head"><span data-i18n="grp.stage">画布</span><span>08</span></div>
+        <div class="swatches" id="stageSwatches"></div>
+        <div class="color-pick">
+          <input type="color" id="stagePick" value="#f5fafd" aria-label="Canvas background">
+          <p class="hint" data-i18n="hint.stage">跟随主题会随昼夜自动换底色；也可取固定色或透明。</p>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button class="btn" id="generate" type="button" disabled data-i18n="btn.generate">生成粒子</button>
+        <button class="btn" id="exportData" type="button" disabled data-i18n="btn.data">导出数据</button>
+        <button class="btn" id="exportField" type="button" disabled data-i18n="btn.field">导出 FIELD.JS</button>
+        <button class="btn" id="exportJson" type="button" disabled data-i18n="btn.json">导出 JSON</button>
+        <button class="btn" id="exportHtml" type="button" disabled data-i18n="btn.html">导出 HTML</button>
+        <button class="btn" id="exportPng" type="button" disabled data-i18n="btn.png">导出 PNG</button>
+        <p class="hint" data-i18n="hint.actions">导出当前采样数据或含渲染器的文件；PNG 为 2x 透明图。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Hoshikuzu / 星屑</span>
+  <span>GroundRLed · 2026</span>
+</footer>
+
+<div class="mini" id="mini" aria-hidden="true" data-i18n-title="ui.mini">
+  <div class="mini__bar" id="miniBar"><span data-i18n="mini.label">预览</span><span id="miniInfo">—</span></div>
+  <canvas id="miniCanvas"></canvas>
+  <div class="mini__hint" data-i18n="mini.return">点击返回</div>
+  <div class="mini__resize" id="miniResize" data-i18n-title="mini.resize"></div>
+</div>
+
+
+<script src="src/js/hoshikuzu.js"></script>
+<script src="src/js/standalone.js"></script>
+</body>
+</html>
+

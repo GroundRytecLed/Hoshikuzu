@@ -1,0 +1,149 @@
+/*
+  Hoshikuzu / 星屑 · Particle Portrait Studio
+  Copyright (C) 2026 GroundRLed
+
+  This file is part of Hoshikuzu, licensed under the GNU General Public
+  License, version 2. See LICENSE at the repository root.
+  SPDX-License-Identifier: GPL-2.0-only
+*/
+
+  /* ---------- masthead ---------- */
+  .masthead{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:18px 22px 16px;border-bottom:1.4px solid var(--ink);
+  }
+  .masthead::before{
+    content:"";width:6px;height:22px;flex:0 0 auto;
+    background:var(--accent);align-self:center;
+  }
+  .masthead h1{
+    margin:0;font-size:clamp(32px,4.2vw,52px);line-height:1;
+    font-weight:800;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;
+  }
+  .masthead__jp{
+    font-family:var(--mono);font-size:11px;letter-spacing:.28em;
+    color:var(--accent);white-space:nowrap;
+  }
+  .masthead__en{
+    font-family:var(--mono);font-size:9px;letter-spacing:.18em;
+    color:var(--ink3);text-transform:uppercase;white-space:nowrap;
+  }
+  .masthead__ops{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .op{
+    display:inline-flex;align-items:center;gap:7px;min-height:28px;padding:0 10px;
+    border:1.4px solid var(--line);background:transparent;color:var(--ink3);
+    font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;
+    cursor:pointer;white-space:nowrap;
+  }
+  .op:hover{border-color:var(--ink);color:var(--ink)}
+  .op__dot{width:8px;height:8px;background:var(--accent);flex:0 0 auto}
+  html[data-theme="dark"] .op__dot{box-shadow:0 0 6px var(--accent)}
+  .masthead__back{
+    font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--ink3);
+    text-decoration:none;border-bottom:1px solid transparent;white-space:nowrap;
+  }
+  .masthead__back:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+  /* ---------- preview ---------- */
+  .preview{border-bottom:1.4px solid var(--ink);background:var(--stage);color:var(--stage-ink)}
+  .bar{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    min-height:34px;padding:0 16px;font-family:var(--mono);
+    font-size:9px;letter-spacing:.15em;text-transform:uppercase;
+    color:rgba(232,242,248,.46);
+  }
+  .bar--top{border-bottom:1px solid rgba(232,242,248,.14)}
+  .bar--foot{border-top:1px solid rgba(232,242,248,.14)}
+  .preview__body{
+    position:relative;height:min(64vh,760px);display:grid;place-items:center;
+    padding:24px;overflow:hidden;touch-action:pan-y;
+    background-image:repeating-linear-gradient(90deg,rgba(123,169,193,.05) 0 1px,transparent 1px var(--grid));
+  }
+  .preview__body.is-drop{outline:1px dashed var(--accent);outline-offset:-14px}
+  .empty{
+    display:flex;flex-direction:column;align-items:center;gap:12px;
+    text-align:center;cursor:pointer;
+  }
+  .empty[hidden]{display:none}
+  .empty__mark{display:grid;grid-template-columns:repeat(3,7px);gap:5px;margin-bottom:4px}
+  .empty__mark i{width:7px;height:7px;border:1px solid rgba(123,169,193,.55)}
+  .empty__mark i:nth-child(5){background:var(--accent);border-color:var(--accent)}
+  .empty p{margin:0;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:rgba(232,242,248,.8);text-transform:uppercase}
+  .empty span{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:rgba(232,242,248,.38)}
+  #refImg{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:.3;filter:grayscale(1);pointer-events:none;z-index:0}
+  #refImg.is-on{display:block}
+  #preview{
+    position:relative;z-index:1;display:none;max-width:100%;max-height:100%;
+    touch-action:pan-y;
+  }
+  #preview.is-on{display:block}
+
+  /* 画布底色变成浅色时，舞台里的条栏与空态文案改用墨色 */
+  .preview[data-stage-tone="light"] .bar{color:var(--ink3)}
+  .preview[data-stage-tone="light"] .bar--top,
+  .preview[data-stage-tone="light"] .bar--foot{border-color:var(--line)}
+  .preview[data-stage-tone="light"] .empty p{color:var(--ink)}
+  .preview[data-stage-tone="light"] .empty span{color:var(--ink3)}
+  .preview[data-stage-tone="light"] .empty__mark i{border-color:var(--line)}
+  .preview[data-stage-tone="light"] .preview__body{
+    background-image:repeating-linear-gradient(90deg,var(--line-soft) 0 1px,transparent 1px var(--grid));
+  }
+
+  /* ---------- controls ---------- */
+  .controls{padding:26px 24px 56px}
+  .controls__head{
+    display:flex;align-items:baseline;justify-content:space-between;gap:18px;
+    border-bottom:1.4px solid var(--ink);border-left:6px solid var(--accent);
+    padding:0 0 10px 12px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.16em;
+    color:var(--ink3);text-transform:uppercase;
+  }
+  .controls__grid{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:22px;margin-top:22px;
+  }
+  .group{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .group__head{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+    border-bottom:1px solid var(--line);padding-bottom:9px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.16em;
+    color:var(--ink3);text-transform:uppercase;
+  }
+  .group__head > span:first-child::before{
+    content:"";display:inline-block;width:4px;height:4px;
+    background:var(--ink3);margin-right:8px;vertical-align:2px;
+  }
+  .group__head output{
+    min-width:50px;padding:3px 6px;border:1px solid var(--line);
+    color:var(--ink);font-size:11px;text-align:center;line-height:1.4;
+    font-variant-numeric:tabular-nums;
+  }
+  .hint{margin:0;font-family:var(--mono);font-size:10px;line-height:1.75;color:var(--ink3)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:38px;padding:0 14px;border:1.4px solid var(--ink);
+    background:transparent;color:var(--ink);cursor:pointer;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  }
+  .btn:hover{background:var(--ink);color:var(--paper)}
+  .btn--key{background:var(--ink);color:var(--paper)}
+  .btn--key:hover{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+  .btn:disabled{opacity:.38;cursor:not-allowed;background:transparent;color:var(--ink)}
+  .btn:disabled:hover{background:transparent;color:var(--ink)}
+  .input-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .input-row .hint{flex:1 1 160px}
+  .check{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--ink3)}
+  .check input{-webkit-appearance:none;appearance:none;width:12px;height:12px;margin:0;border:1.4px solid var(--ink);background:var(--paper);display:grid;place-content:center}
+  .check input:checked{background:var(--ink)}
+
+  .actions{
+    grid-column:span 2;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    border-top:1px solid var(--line);padding-top:18px;margin-top:2px;
+  }
+  .actions .hint{margin-left:auto}
+  .foot{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    min-height:38px;padding:0 22px;font-family:var(--mono);
+    font-size:9px;letter-spacing:.14em;color:var(--ink3);text-transform:uppercase;
+    border-top:1.4px solid var(--ink);
+  }
